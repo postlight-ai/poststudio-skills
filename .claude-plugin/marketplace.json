@@ -1,0 +1,15 @@
+{
+  "name": "poststudio-workshop",
+  "description": "Poststudio connector and skills for the BIM workshop",
+  "owner": {
+    "name": "Postlight",
+    "url": "https://postlight.ai"
+  },
+  "plugins": [
+    {
+      "name": "poststudio",
+      "source": "./",
+      "description": "Poststudio connector for IFC models, with five skills: guide, rules from a document, teach a check, run checks, report."
+    }
+  ]
+}

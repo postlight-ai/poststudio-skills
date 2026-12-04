@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "poststudio": {
+      "type": "http",
+      "url": "${POSTSTUDIO_URL:-https://poststudio.postlight.ai}/mcp"
+    }
+  }
+}
