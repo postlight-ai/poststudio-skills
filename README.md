@@ -17,7 +17,7 @@ The agent runs on your own Claude plan. The pack holds no key. Sign-in is handle
 **Claude Code**
 
 ```
-/plugin marketplace add millia-labs/poststudio-skills
+/plugin marketplace add postlight-ai/poststudio-skills
 /plugin install poststudio@poststudio-workshop
 ```
 
@@ -26,7 +26,7 @@ Run `/mcp`, choose `poststudio` and sign in in the browser. Use your Poststudio 
 **Website and desktop app**
 
 1. Open Customize, then Plugins.
-2. Choose Add, then Add marketplace. Enter `millia-labs/poststudio-skills`. Add the `poststudio` plugin.
+2. Choose Add, then Add marketplace. Enter `postlight-ai/poststudio-skills`. Add the `poststudio` plugin.
 3. Under the plugin's Connectors, connect `poststudio` and sign in.
 4. Skills and file creation need code execution on. Individual plans: Settings, Capabilities, "Code execution and file creation". Team and Enterprise: an owner switches it on.
 
@@ -50,7 +50,7 @@ Sessions are recorded on our server. We keep the saved checks, their versions, y
 | Fact | Page |
 | --- | --- |
 | `plugin.json` at `.claude-plugin/`, only `name` required, skills in `skills/<name>/SKILL.md`, `.mcp.json` at the plugin root | https://code.claude.com/docs/en/plugins-reference (served as the manifest reference) |
-| `marketplace.json` needs `name`, `owner`, `plugins`; entry needs `name`, `source`; `claude plugin marketplace add millia-labs/poststudio-skills`; install id `plugin@marketplace` | https://code.claude.com/docs/en/plugin-marketplaces |
+| `marketplace.json` needs `name`, `owner`, `plugins`; entry needs `name`, `source`; `claude plugin marketplace add postlight-ai/poststudio-skills`; install id `plugin@marketplace` | https://code.claude.com/docs/en/plugin-marketplaces |
 | Remote server entry `{"type": "http", "url": ...}`, `type` required, OAuth discovered from a 401 with `WWW-Authenticate`, sign-in through `/mcp`, no `Authorization` header allowed if OAuth is used | https://code.claude.com/docs/en/mcp |
 | Plugins on the website, desktop and Cowork: Customize, Plugins, Add marketplace with `owner/repo`; bundled connectors are connected from the plugin page; plugin ZIP upload | https://claude.com/docs/plugins/overview |
 | Skill ZIP upload at Customize, Skills; skills on Free to Enterprise; code execution needed; skill folder at ZIP top | https://support.claude.com/en/articles/12512180-use-skills-in-claude |
@@ -67,7 +67,7 @@ Une seule installation donne à votre Claude le connecteur Poststudio (serveur M
 **Claude Code**
 
 ```
-/plugin marketplace add millia-labs/poststudio-skills
+/plugin marketplace add postlight-ai/poststudio-skills
 /plugin install poststudio@poststudio-workshop
 ```
 
@@ -76,7 +76,7 @@ Lancez `/mcp`, choisissez `poststudio` et connectez-vous dans le navigateur avec
 **Site web et application de bureau**
 
 1. Ouvrez Personnaliser, puis Plugins.
-2. Choisissez Ajouter, puis Ajouter une place de marché. Saisissez `millia-labs/poststudio-skills`. Ajoutez le plugin `poststudio`.
+2. Choisissez Ajouter, puis Ajouter une place de marché. Saisissez `postlight-ai/poststudio-skills`. Ajoutez le plugin `poststudio`.
 3. Dans les connecteurs du plugin, connectez `poststudio` et identifiez-vous.
 4. Activez l'exécution de code et la création de fichiers: Paramètres, Capacités. Sur Team et Enterprise, c'est le propriétaire qui l'active.
 
