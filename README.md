@@ -14,6 +14,8 @@ The agent runs on your own Claude plan. The pack holds no key. Sign-in is handle
 
 ## Install
 
+New to Claude? Follow [the step-by-step tutorial](TUTORIAL.md) ([en français](TUTORIAL.md#installer-les-skills-poststudio-pas-à-pas)).
+
 **Claude Code**
 
 ```
