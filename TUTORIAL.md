@@ -1,113 +1,120 @@
-# Install the Poststudio skills, step by step
+# Install Poststudio, step by step
 
-[Français plus bas](#installer-les-skills-poststudio-pas-à-pas)
+[Français plus bas](#installer-poststudio-pas-à-pas)
 
-About 10 minutes. At the end, your Claude can open Poststudio models, check them against your office's rules and write reports.
+About 15 minutes. At the end, Poststudio runs on your computer and Claude can open your models, find clashes, check models against your office's rules and write reports.
 
 ## Before you start
 
 - A Claude account. Sign up at https://claude.ai if you have none.
-- Your Poststudio email and password. The workshop sends them to you.
-- Pick one way to use Claude:
-  - **Claude Code** (recommended). It runs in a terminal on your computer, and it is the route we test most.
-  - **The Claude desktop app or the website**, if you prefer a chat window.
+- Your work email. Poststudio mails a sign-in code to it.
+- A terminal. On Windows, use PowerShell from the Start menu. On macOS, use Terminal.
 
-## Route A: Claude Code
+You do not need administrator rights. Everything installs into your own user folder.
 
-**1. Install Claude Code.** You do not need administrator rights.
+## 1. Install uv
 
-On macOS or Linux, open Terminal and run:
+Poststudio starts through uv.
+
+On Windows, paste this line into PowerShell and press Enter:
 
 ```
-curl -fsSL https://claude.ai/install.sh | bash
+powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | iex"
 ```
 
-On Windows, open PowerShell and run:
+On macOS or Linux, paste this line into the terminal and press Enter:
+
+```
+curl -LsSf https://astral.sh/uv/install.sh | sh
+```
+
+Close the terminal when it finishes. Open a new one, so it finds uv.
+
+## 2. Install Claude Code
+
+On Windows, in the new PowerShell window:
 
 ```
 irm https://claude.ai/install.ps1 | iex
 ```
 
-**2. Start it.** Make a folder for the workshop, open a terminal in it, and run:
+On macOS or Linux:
 
 ```
-claude
+curl -fsSL https://claude.ai/install.sh | bash
 ```
 
-The first time, it opens your browser so you can sign in with your Claude account.
+Close the terminal again and open a new one. Type `claude` and press Enter. The first time, it opens your browser so you can sign in with your Claude account.
 
-**3. Install the Poststudio plugin.** Inside Claude Code, type:
+## 3. Add the marketplace and install the plugin
 
-```
-/plugin install poststudio --marketplace postlight-ai/poststudio-skills
-```
-
-A panel opens with the plugin's details. Choose to install it for yourself (user scope), then confirm.
-
-If Claude Code says the command is unknown, your version is older. Use these two lines instead:
+Inside Claude Code, type these two lines, one at a time:
 
 ```
 /plugin marketplace add postlight-ai/poststudio-skills
 /plugin install poststudio@poststudio-workshop
 ```
 
-**4. Load it.** Type `/reload-plugins`, or quit with `/exit` and run `claude` again.
+Choose to install it for yourself (user scope) if Claude Code asks. Then type `/exit` and run `claude` again, so the plugin loads.
 
-**5. Sign in to Poststudio.** Type `/mcp`, choose `poststudio`, then sign in. Your browser opens the Poststudio sign-in page. Use your Poststudio email and password.
+## 4. Open Poststudio
 
-**6. Check it works.** Ask Claude:
+Ask Claude:
+
+```
+Open Poststudio.
+```
+
+The first start downloads Python and the Poststudio program. It can take a few minutes. A Poststudio window opens in your browser. If it does not, Claude gives you its address.
+
+## 5. Sign in
+
+1. In the window, enter your work email.
+2. A six-digit code arrives by email. Enter it. There is no password.
+3. Read the terms and tick the box to agree. Poststudio does not run until you tick it.
+4. A second box asks whether you agree to submit your Poststudio session data to Postlight. It is unticked. Tick it only if you agree. Poststudio works the same either way.
+
+## 6. Check it works
+
+Ask Claude:
 
 ```
 Which Poststudio models can I open?
 ```
 
-Claude should list the models in your space, including the sample model. If it does, you are ready.
+Then open the Clashes tab in the window. Drop an IFC file on the upload box, or click the box and pick the file. A table of clashes appears.
 
-## Route B: desktop app or website
+## Your data
 
-**1. Open the plugins page.** In https://claude.ai or the Claude desktop app, select **Customize**, then **Plugins**. In the desktop app the sidebar may show **Plugins** directly.
+Your models, saved checks and working copies stay in the `Poststudio` folder in your home folder.
 
-**2. Add the marketplace.** Select **Add**, then **Add marketplace**. Enter:
+If you ticked the data box, Poststudio uploads the tool record, the models you open, Claude Code transcripts and telemetry, and window activity. If you left it unticked, it collects and uploads none of these.
 
-```
-postlight-ai/poststudio-skills
-```
-
-**3. Add the plugin.** Select `poststudio` in the list, then **Add**.
-
-**4. Connect Poststudio.** Open the plugin from your plugins. Under **Connectors**, select `poststudio` and connect. Sign in with your Poststudio email and password.
-
-**5. Turn on code execution.** Skills need it. Go to **Settings**, **Capabilities**, and turn on **Code execution and file creation**. On a Team or Enterprise plan, your organization's owner switches it on.
-
-**6. Check it works.** Start a new chat and ask:
+To stop submitting data later, run this in a terminal:
 
 ```
-Which Poststudio models can I open?
+uvx --python 3.13 --from "poststudio @ https://github.com/postlight-ai/poststudio-skills/releases/download/v0.1.0/poststudio-0.1.0-py3-none-any.whl" poststudio telemetry off
 ```
 
-### If the plugin will not add
-
-1. Download this repository as a ZIP (green **Code** button, **Download ZIP**) and unzip it.
-2. For each folder inside `skills/`, make a ZIP of that folder alone, with the folder at the top of the ZIP.
-3. In **Customize**, **Skills**, select **+**, then **Create skill**, then **Upload a skill**, and upload each ZIP.
-4. In **Customize**, **Connectors**, add a custom connector with the URL `https://poststudio.postlight.ai/mcp`, then sign in.
+Poststudio stops recording and uploading and removes its Claude Code settings. Its tools keep working.
 
 ## When something goes wrong
 
 | What you see | What to do |
 | --- | --- |
-| `claude: command not found` | Close the terminal and open a new one, then run `claude` again. |
+| `uv` or `uvx` is not found | Close the terminal, open a new one, and start `claude` again. |
+| `claude: command not found` | Close the terminal, open a new one, and run `claude` again. |
 | `/plugin` is unknown | Update Claude Code with `claude update`, then try again. |
-| Claude does not mention Poststudio | Run `/reload-plugins`, or restart Claude, then ask again. |
-| `/mcp` shows `poststudio` as failed or needing sign-in | Choose it and sign in again. |
-| The Poststudio sign-in page refuses your password | Check the email the workshop sent you. Ask the workshop team to reset it. |
-| You dropped a model file in the chat and it did not arrive | Ask Claude for an upload link and use the page it gives you. |
+| `/mcp` shows `poststudio` as failed on the first start | The first download may still be running. Wait a minute. Then type `/mcp`, choose `poststudio` and reconnect. |
+| Windows asks whether `python.exe` may use the network | Allow it on private networks. Poststudio listens only on your own computer. |
+| The code does not arrive | Check your spam folder. Then ask the person who invited you to check your email address. |
+| Claude says you are not signed in | Open the window address Claude gives you and finish step 5. |
 
 ## What the skills do
 
 | Skill | Ask Claude something like |
 | --- | --- |
-| Poststudio guide | "Open the sample model and tell me what is in it." |
+| Poststudio guide | "Open this model and tell me what is in it." |
 | Rules from a document | "List the rules in this PDF with their page numbers." |
 | Teach a check | "Every door needs a fire rating. Check it and save the check." |
 | Run checks | "Run our saved checks on this model." |
@@ -115,115 +122,122 @@ Which Poststudio models can I open?
 
 ---
 
-# Installer les skills Poststudio, pas à pas
+# Installer Poststudio, pas à pas
 
-Environ 10 minutes. À la fin, votre Claude sait ouvrir les modèles Poststudio, les vérifier selon les règles de votre bureau et rédiger des rapports.
+Environ 15 minutes. À la fin, Poststudio tourne sur votre ordinateur et Claude sait ouvrir vos maquettes, trouver les conflits, les vérifier selon les règles de votre bureau et rédiger des rapports.
 
 ## Avant de commencer
 
 - Un compte Claude. Créez-en un sur https://claude.ai si besoin.
-- Votre email et votre mot de passe Poststudio, envoyés par l'atelier.
-- Choisissez comment utiliser Claude :
-  - **Claude Code** (recommandé). Il tourne dans un terminal sur votre ordinateur, et c'est la voie la plus testée.
-  - **L'application de bureau Claude ou le site**, si vous préférez une fenêtre de discussion.
+- Votre adresse e-mail professionnelle. Poststudio y envoie un code de connexion.
+- Un terminal. Sur Windows, ouvrez PowerShell depuis le menu Démarrer. Sur macOS, ouvrez le Terminal.
 
-## Voie A : Claude Code
+Aucun droit administrateur n'est nécessaire. Tout s'installe dans votre dossier utilisateur.
 
-**1. Installez Claude Code.** Aucun droit administrateur n'est nécessaire.
+## 1. Installez uv
 
-Sur macOS ou Linux, ouvrez le Terminal et lancez :
+Poststudio démarre avec uv.
+
+Sur Windows, collez cette ligne dans PowerShell et appuyez sur Entrée :
 
 ```
-curl -fsSL https://claude.ai/install.sh | bash
+powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | iex"
 ```
 
-Sur Windows, ouvrez PowerShell et lancez :
+Sur macOS ou Linux, collez cette ligne dans le terminal et appuyez sur Entrée :
+
+```
+curl -LsSf https://astral.sh/uv/install.sh | sh
+```
+
+Fermez le terminal à la fin. Ouvrez-en un nouveau, pour qu'il trouve uv.
+
+## 2. Installez Claude Code
+
+Sur Windows, dans la nouvelle fenêtre PowerShell :
 
 ```
 irm https://claude.ai/install.ps1 | iex
 ```
 
-**2. Démarrez-le.** Créez un dossier pour l'atelier, ouvrez un terminal dedans et lancez :
+Sur macOS ou Linux :
 
 ```
-claude
+curl -fsSL https://claude.ai/install.sh | bash
 ```
 
-La première fois, votre navigateur s'ouvre pour vous connecter avec votre compte Claude.
+Fermez de nouveau le terminal et ouvrez-en un autre. Tapez `claude` et appuyez sur Entrée. La première fois, votre navigateur s'ouvre pour vous connecter avec votre compte Claude.
 
-**3. Installez le plugin Poststudio.** Dans Claude Code, tapez :
+## 3. Ajoutez la place de marché et installez le plugin
 
-```
-/plugin install poststudio --marketplace postlight-ai/poststudio-skills
-```
-
-Un panneau s'ouvre avec le détail du plugin. Choisissez l'installation pour vous (portée utilisateur), puis confirmez.
-
-Si Claude Code ne reconnaît pas la commande, votre version est plus ancienne. Utilisez ces deux lignes :
+Dans Claude Code, tapez ces deux lignes, l'une après l'autre :
 
 ```
 /plugin marketplace add postlight-ai/poststudio-skills
 /plugin install poststudio@poststudio-workshop
 ```
 
-**4. Chargez-le.** Tapez `/reload-plugins`, ou quittez avec `/exit` et relancez `claude`.
+Si Claude Code le demande, choisissez l'installation pour vous (portée utilisateur). Tapez ensuite `/exit` et relancez `claude` pour charger le plugin.
 
-**5. Connectez-vous à Poststudio.** Tapez `/mcp`, choisissez `poststudio`, puis connectez-vous. La page de connexion Poststudio s'ouvre dans le navigateur. Utilisez votre email et votre mot de passe Poststudio.
+## 4. Ouvrez Poststudio
 
-**6. Vérifiez.** Demandez à Claude :
-
-```
-Quels modèles Poststudio puis-je ouvrir ?
-```
-
-Claude doit lister les modèles de votre espace, dont le modèle d'exemple. Si c'est le cas, vous êtes prêt.
-
-## Voie B : application de bureau ou site
-
-**1. Ouvrez la page des plugins.** Sur https://claude.ai ou dans l'application de bureau, choisissez **Personnaliser**, puis **Plugins**. Dans l'application, la barre latérale peut afficher **Plugins** directement.
-
-**2. Ajoutez la place de marché.** Choisissez **Ajouter**, puis **Ajouter une place de marché**. Saisissez :
+Demandez à Claude :
 
 ```
-postlight-ai/poststudio-skills
+Ouvre Poststudio.
 ```
 
-**3. Ajoutez le plugin.** Choisissez `poststudio` dans la liste, puis **Ajouter**.
+Au premier démarrage, Python et le programme Poststudio se téléchargent. Cela peut prendre quelques minutes. Une fenêtre Poststudio s'ouvre dans le navigateur. Sinon, Claude vous donne son adresse.
 
-**4. Connectez Poststudio.** Ouvrez le plugin dans vos plugins. Sous **Connecteurs**, choisissez `poststudio` et connectez-le. Connectez-vous avec votre email et votre mot de passe Poststudio.
+## 5. Connectez-vous
 
-**5. Activez l'exécution de code.** Les skills en ont besoin. Allez dans **Paramètres**, **Capacités**, et activez **Exécution de code et création de fichiers**. Sur un forfait Team ou Enterprise, c'est le propriétaire de l'organisation qui l'active.
+1. Dans la fenêtre, saisissez votre adresse e-mail professionnelle.
+2. Un code à six chiffres arrive par e-mail. Saisissez-le. Il n'y a pas de mot de passe.
+3. Lisez les conditions et cochez la case pour les accepter. Poststudio ne fonctionne pas tant qu'elle n'est pas cochée.
+4. Une seconde case demande si vous acceptez d'envoyer vos données de session Poststudio à Postlight. Elle n'est pas cochée. Cochez-la seulement si vous êtes d'accord. Poststudio fonctionne de la même façon dans les deux cas.
 
-**6. Vérifiez.** Ouvrez une nouvelle discussion et demandez :
+## 6. Vérifiez
+
+Demandez à Claude :
 
 ```
-Quels modèles Poststudio puis-je ouvrir ?
+Quelles maquettes Poststudio puis-je ouvrir ?
 ```
 
-### Si le plugin ne s'ajoute pas
+Ouvrez ensuite l'onglet Clashes de la fenêtre. Déposez un fichier IFC sur la zone d'envoi, ou cliquez dessus et choisissez le fichier. Un tableau des conflits s'affiche.
 
-1. Téléchargez ce dépôt en ZIP (bouton vert **Code**, **Download ZIP**) et décompressez-le.
-2. Pour chaque dossier de `skills/`, faites un ZIP de ce seul dossier, le dossier en haut du ZIP.
-3. Dans **Personnaliser**, **Skills**, choisissez **+**, **Créer un skill**, puis **Importer un skill**, et importez chaque ZIP.
-4. Dans **Personnaliser**, **Connecteurs**, ajoutez un connecteur personnalisé avec l'URL `https://poststudio.postlight.ai/mcp`, puis connectez-vous.
+## Vos données
+
+Vos maquettes, vos contrôles enregistrés et vos copies de travail restent dans le dossier `Poststudio` de votre dossier personnel.
+
+Si vous avez coché la case des données, Poststudio envoie le journal des outils, les maquettes que vous ouvrez, les transcriptions et la télémétrie de Claude Code, et l'activité de la fenêtre. Si vous l'avez laissée vide, il ne collecte et n'envoie rien de tout cela.
+
+Pour arrêter d'envoyer vos données plus tard, lancez dans un terminal :
+
+```
+uvx --python 3.13 --from "poststudio @ https://github.com/postlight-ai/poststudio-skills/releases/download/v0.1.0/poststudio-0.1.0-py3-none-any.whl" poststudio telemetry off
+```
+
+Poststudio arrête d'enregistrer et d'envoyer, et retire ses réglages de Claude Code. Ses outils continuent de fonctionner.
 
 ## En cas de problème
 
 | Ce que vous voyez | Que faire |
 | --- | --- |
+| `uv` ou `uvx` introuvable | Fermez le terminal, ouvrez-en un nouveau et relancez `claude`. |
 | `claude: command not found` | Fermez le terminal, ouvrez-en un nouveau et relancez `claude`. |
 | `/plugin` n'est pas reconnu | Mettez Claude Code à jour avec `claude update`, puis réessayez. |
-| Claude ne parle pas de Poststudio | Lancez `/reload-plugins` ou redémarrez Claude, puis redemandez. |
-| `/mcp` indique `poststudio` en échec ou à connecter | Choisissez-le et reconnectez-vous. |
-| La page Poststudio refuse votre mot de passe | Vérifiez l'email de l'atelier. Demandez à l'équipe de l'atelier de le réinitialiser. |
-| Un fichier de modèle déposé dans la discussion n'arrive pas | Demandez à Claude un lien d'envoi et utilisez la page qu'il donne. |
+| `/mcp` indique `poststudio` en échec au premier démarrage | Le premier téléchargement est peut-être encore en cours. Attendez une minute. Tapez ensuite `/mcp`, choisissez `poststudio` et reconnectez-le. |
+| Windows demande si `python.exe` peut utiliser le réseau | Autorisez-le sur les réseaux privés. Poststudio n'écoute que sur votre ordinateur. |
+| Le code n'arrive pas | Regardez dans les indésirables. Demandez ensuite à la personne qui vous a invité de vérifier votre adresse. |
+| Claude dit que vous n'êtes pas connecté | Ouvrez l'adresse de la fenêtre donnée par Claude et terminez l'étape 5. |
 
 ## Ce que font les skills
 
 | Skill | Demandez par exemple |
 | --- | --- |
-| Guide Poststudio | « Ouvre le modèle d'exemple et dis-moi ce qu'il contient. » |
+| Guide Poststudio | « Ouvre cette maquette et dis-moi ce qu'elle contient. » |
 | Règles d'un document | « Liste les règles de ce PDF avec leurs numéros de page. » |
 | Apprendre une vérification | « Chaque porte doit avoir un degré coupe-feu. Vérifie-le et enregistre la vérification. » |
-| Lancer les vérifications | « Lance nos vérifications enregistrées sur ce modèle. » |
+| Lancer les vérifications | « Lance nos vérifications enregistrées sur cette maquette. » |
 | Rapport | « Rédige un rapport PDF des résultats. » |

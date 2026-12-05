@@ -15,10 +15,11 @@ This file is the only place that lists the connector tools and their arguments. 
 | `open_model(name)` | Open a model. Every later call goes to this one. The answer gives the live page where the engineer watches it; pass that address on. |
 | `bim("inventory")` | Count elements by IFC class, storeys, spaces. |
 | `bim("inspect", ID)` | Show one element: class, name, storey, properties, quantities. |
+| `bim("diff")` | What changed in the engineer's working copy since the model was opened: moved, added and removed elements, the engineer's own edits on the live page included. The engineer edits between your calls and you hear of it only in a tool answer, so call it whenever they ask what changed, even when you made no change yourself. |
 | `render` | Draw a view of the open model. |
-| `ifc_exec` | Run Python in the sandbox on the open model. Use it for any measurement or check. |
+| `ifc_exec` | Run Python in the sandbox on the open model. Use it for any measurement or check. Whenever the code checks elements, it sets `result = {"failing": [GlobalId, ...], "passing": [GlobalId, ...]}`: the engineer's live page colours the failing ones red and lists both under Highlights. Without that `result` the page shows nothing. |
 | `upload_link(name)` | Return a one-time upload address for a model, valid a few minutes. |
-| `save_check(name, rule, basis, code, correction="")` | Store a check while a model is open. `name` is lower-case letters, digits and `-`, for example `door-width`. `code` runs as in `ifc_exec`, prints one row per failing element and a count per rule, and never calls `commit()`. Saving again under the same name adds a version. Only the engineer who first saved a name can save over it. |
+| `save_check(name, rule, basis, code, correction="")` | Store a check while a model is open. `name` is lower-case letters, digits and `-`, for example `door-width`. `code` runs as in `ifc_exec`, prints one row per failing element and a count per rule, sets the same `result` as above, and never calls `commit()`. Saving again under the same name adds a version. Only the engineer who first saved a name can save over it. |
 | `selection()` | The elements the engineer selected on the live page: GlobalId, name, class and storey. Call it when the engineer says "this" or "the selected". |
 | `list_checks` | List every saved check in the room, with its author, its number of versions and its rule. Needs no open model. |
 | `run_check(name)` | Run the latest version of a check on the open model. It returns the rule, the basis, then the rows and counts the code printed. A check whose code fails answers "Could not be checked" with the error. |
@@ -27,7 +28,12 @@ Tool arguments can change. Read the tool's own description before the first call
 
 ## Sign in
 
-The first tool call opens a sign-in page. The engineer signs in with their Poststudio email and password. Models and saved checks belong to the engineer's Poststudio space, and every engineer signed in to that space sees and runs them. Each engineer keeps their own working copy of a model and their own record of calls. Signing in again, or from a second Claude, is the same engineer. If a call answers that sign-in is needed, ask the engineer to connect `poststudio` in the connector list, then retry.
+Poststudio runs in one of two editions, and each signs in its own way.
+
+- **Local** (the `poststudio` server runs on the engineer's computer and opens a Poststudio window in the browser). The engineer signs in inside that window: their work email, then the six-digit code mailed to it, then a tick in the box that agrees to the terms. There is no password. Until the box is ticked every tool answers that sign-in is needed and names the window's address; give the engineer that address and the three steps, then retry.
+- **Hosted** (the connector at `poststudio.postlight.ai`). The first tool call opens a sign-in page, and the engineer signs in with their Poststudio email and password. If a call answers that sign-in is needed, ask the engineer to connect `poststudio` in the connector list, then retry.
+
+In both editions, models and saved checks belong to the engineer's Poststudio space, and every engineer signed in to that space sees and runs them. Each engineer keeps their own working copy of a model and their own record of calls. Signing in again, or from a second Claude, is the same engineer.
 
 ## Look at a model
 

@@ -1,6 +1,6 @@
 # Poststudio pack
 
-One install gives your Claude the Poststudio connector (a remote MCP server, `poststudio`) and five skills that teach it to use the connector.
+One install gives Claude Code the Poststudio program and five skills that teach Claude to use it. Poststudio runs on your own computer. It opens a Poststudio window in your browser, with a Model tab and a Clashes tab.
 
 | Skill | Use |
 | --- | --- |
@@ -10,42 +10,60 @@ One install gives your Claude the Poststudio connector (a remote MCP server, `po
 | `run-checks` | Run saved checks on a model. |
 | `report` | Write a PDF report. |
 
-The agent runs on your own Claude plan. The pack holds no key. Sign-in is handled by the connector.
+The agent runs on your own Claude plan. The pack holds no key.
+
+New to Claude Code? Follow [the step-by-step tutorial](TUTORIAL.md) ([en français](TUTORIAL.md#installer-poststudio-pas-à-pas)).
 
 ## Install
 
-New to Claude? Follow [the step-by-step tutorial](TUTORIAL.md) ([en français](TUTORIAL.md#installer-les-skills-poststudio-pas-à-pas)).
+**1. Install uv.** Poststudio starts through uv. You do not need administrator rights.
 
-**Claude Code**
+On macOS or Linux:
+
+```
+curl -LsSf https://astral.sh/uv/install.sh | sh
+```
+
+On Windows, in PowerShell:
+
+```
+powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | iex"
+```
+
+Then open a new terminal, so it finds uv.
+
+**2. Add the marketplace and install the plugin.** Start `claude` in that new terminal and type:
 
 ```
 /plugin marketplace add postlight-ai/poststudio-skills
 /plugin install poststudio@poststudio-workshop
 ```
 
-Run `/mcp`, choose `poststudio` and sign in in the browser. Use your Poststudio email and password. Your space's models and saved checks are shared with everyone signed in to the same space; your working copy of each model is your own.
+Then type `/exit` and start `claude` again.
 
-**Website and desktop app**
+**3. Open Poststudio.** Ask Claude: "Open Poststudio." The first start downloads Python and the program. It can take a few minutes. A Poststudio window opens in your browser. If it does not, Claude gives you its address.
 
-1. Open Customize, then Plugins.
-2. Choose Add, then Add marketplace. Enter `postlight-ai/poststudio-skills`. Add the `poststudio` plugin.
-3. Under the plugin's Connectors, connect `poststudio` and sign in.
-4. Skills and file creation need code execution on. Individual plans: Settings, Capabilities, "Code execution and file creation". Team and Enterprise: an owner switches it on.
+**4. Sign in.** In the window, enter your work email. Enter the six-digit code mailed to you. There is no password. Tick the box to agree to the terms. Poststudio does not run until you tick it.
 
-If the plugin route fails, use the manual route:
+**5. Choose about your data.** A second box asks whether you agree to submit your Poststudio session data to Postlight. It is unticked. Leave it unticked and Poststudio works the same.
 
-1. Download the repository as a ZIP. In Customize, Skills, choose `+`, Create skill, Upload a skill. Upload each folder of `skills/` as its own ZIP, with the skill folder at the top of the ZIP.
-2. In Customize, Connectors, add a custom connector with the URL `https://poststudio.postlight.ai/mcp`. Sign in.
+## Your data
 
-Free accounts can use skills. Whether a Free account can add a custom connector is not confirmed in the docs we read. Test it before the day.
+Your models, saved checks and working copies stay in the `Poststudio` folder in your home folder.
 
-## One network setting
+If you tick the data box, Poststudio uploads the tool record, the models you open, Claude Code transcripts and telemetry, and window activity. If you leave it unticked, Poststudio collects and uploads none of these.
 
-To drop a model file into the chat, Claude sends it to the connector from its own workspace. That workspace reaches only package sites by default. Allow the connector's domain, `poststudio.postlight.ai`, in Settings, Capabilities. On Team and Enterprise the owner does it. Files over 30 MB cannot be dropped. Claude then gives you an upload link that opens a drop page in the browser. You can also use that page at any time.
+To stop submitting data later, run this in a terminal:
 
-## What is recorded
+```
+uvx --python 3.13 --from "poststudio @ https://github.com/postlight-ai/poststudio-skills/releases/download/v0.1.0/poststudio-0.1.0-py3-none-any.whl" poststudio telemetry off
+```
 
-Sessions are recorded on our server. We keep the saved checks, their versions, your corrections and each session's tool calls. Do not upload a model you may not share. Models stay evaluation-only until their owner agrees in writing.
+Poststudio stops recording and uploading and removes its Claude Code settings. Its tools keep working.
+
+## Licence
+
+The skills in this repository are under the MIT licence in `LICENSE`. The Poststudio program wheel is proprietary, all rights reserved, Postlight.
 
 ## Where each fact comes from
 
@@ -53,43 +71,62 @@ Sessions are recorded on our server. We keep the saved checks, their versions, y
 | --- | --- |
 | `plugin.json` at `.claude-plugin/`, only `name` required, skills in `skills/<name>/SKILL.md`, `.mcp.json` at the plugin root | https://code.claude.com/docs/en/plugins-reference (served as the manifest reference) |
 | `marketplace.json` needs `name`, `owner`, `plugins`; entry needs `name`, `source`; `claude plugin marketplace add postlight-ai/poststudio-skills`; install id `plugin@marketplace` | https://code.claude.com/docs/en/plugin-marketplaces |
-| Remote server entry `{"type": "http", "url": ...}`, `type` required, OAuth discovered from a 401 with `WWW-Authenticate`, sign-in through `/mcp`, no `Authorization` header allowed if OAuth is used | https://code.claude.com/docs/en/mcp |
-| Plugins on the website, desktop and Cowork: Customize, Plugins, Add marketplace with `owner/repo`; bundled connectors are connected from the plugin page; plugin ZIP upload | https://claude.com/docs/plugins/overview |
-| Skill ZIP upload at Customize, Skills; skills on Free to Enterprise; code execution needed; skill folder at ZIP top | https://support.claude.com/en/articles/12512180-use-skills-in-claude |
-| Allowed domain, 30 MB file limit, Poststudio sign-in, recording | the design note in this repository, not a Claude page |
 
 ---
 
 # Pack Poststudio (français)
 
-Une seule installation donne à votre Claude le connecteur Poststudio (serveur MCP distant `poststudio`) et cinq skills qui lui apprennent à l'utiliser. L'agent tourne sur votre propre abonnement Claude. Le pack ne contient aucune clé.
+Une seule installation donne à Claude Code le programme Poststudio et cinq skills qui apprennent à Claude à s'en servir. Poststudio tourne sur votre ordinateur. Il ouvre une fenêtre Poststudio dans votre navigateur, avec un onglet Model et un onglet Clashes.
+
+L'agent tourne sur votre propre abonnement Claude. Le pack ne contient aucune clé.
 
 ## Installation
 
-**Claude Code**
+**1. Installez uv.** Poststudio démarre avec uv. Aucun droit administrateur n'est nécessaire.
+
+Sur macOS ou Linux :
+
+```
+curl -LsSf https://astral.sh/uv/install.sh | sh
+```
+
+Sur Windows, dans PowerShell :
+
+```
+powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | iex"
+```
+
+Ouvrez ensuite un nouveau terminal, pour qu'il trouve uv.
+
+**2. Ajoutez la place de marché et installez le plugin.** Lancez `claude` dans ce nouveau terminal et tapez :
 
 ```
 /plugin marketplace add postlight-ai/poststudio-skills
 /plugin install poststudio@poststudio-workshop
 ```
 
-Lancez `/mcp`, choisissez `poststudio` et connectez-vous dans le navigateur avec votre nom et le code de l'atelier. Chaque connexion a son propre espace : une nouvelle connexion repart sans maquette.
+Tapez ensuite `/exit` et relancez `claude`.
 
-**Site web et application de bureau**
+**3. Ouvrez Poststudio.** Demandez à Claude : « Ouvre Poststudio. » Au premier démarrage, Python et le programme se téléchargent. Cela peut prendre quelques minutes. Une fenêtre Poststudio s'ouvre dans le navigateur. Sinon, Claude vous donne son adresse.
 
-1. Ouvrez Personnaliser, puis Plugins.
-2. Choisissez Ajouter, puis Ajouter une place de marché. Saisissez `postlight-ai/poststudio-skills`. Ajoutez le plugin `poststudio`.
-3. Dans les connecteurs du plugin, connectez `poststudio` et identifiez-vous.
-4. Activez l'exécution de code et la création de fichiers: Paramètres, Capacités. Sur Team et Enterprise, c'est le propriétaire qui l'active.
+**4. Connectez-vous.** Dans la fenêtre, saisissez votre adresse e-mail professionnelle. Saisissez le code à six chiffres reçu par e-mail. Il n'y a pas de mot de passe. Cochez la case pour accepter les conditions. Poststudio ne fonctionne pas tant qu'elle n'est pas cochée.
 
-Si le plugin échoue: importez chaque dossier de `skills/` en ZIP (Personnaliser, Skills, Importer un skill), puis ajoutez un connecteur personnalisé avec l'URL `https://poststudio.postlight.ai/mcp`.
+**5. Choisissez pour vos données.** Une seconde case demande si vous acceptez d'envoyer vos données de session Poststudio à Postlight. Elle n'est pas cochée. Laissez-la vide et Poststudio fonctionne de la même façon.
 
-Les noms de menu en français sont indicatifs. Ils peuvent différer à l'écran.
+## Vos données
 
-## Un réglage réseau
+Vos maquettes, vos contrôles enregistrés et vos copies de travail restent dans le dossier `Poststudio` de votre dossier personnel.
 
-Pour déposer un fichier de maquette dans la conversation, Claude l'envoie au connecteur depuis son espace de travail. Cet espace n'atteint par défaut que les sites de paquets. Autorisez le domaine `poststudio.postlight.ai` dans Paramètres, Capacités. Au-delà de 30 Mo, le dépôt ne marche pas. Claude vous donne alors un lien d'envoi qui ouvre une page de dépôt dans le navigateur.
+Si vous cochez la case des données, Poststudio envoie le journal des outils, les maquettes que vous ouvrez, les transcriptions et la télémétrie de Claude Code, et l'activité de la fenêtre. Si vous la laissez vide, Poststudio ne collecte et n'envoie rien de tout cela.
 
-## Ce qui est enregistré
+Pour arrêter d'envoyer vos données plus tard, lancez dans un terminal :
 
-Les sessions sont enregistrées sur notre serveur. Nous gardons les contrôles enregistrés, leurs versions, vos corrections et les appels d'outils de chaque session. Une maquette reste réservée à l'évaluation tant que son propriétaire n'a pas donné son accord écrit.
+```
+uvx --python 3.13 --from "poststudio @ https://github.com/postlight-ai/poststudio-skills/releases/download/v0.1.0/poststudio-0.1.0-py3-none-any.whl" poststudio telemetry off
+```
+
+Poststudio arrête d'enregistrer et d'envoyer, et retire ses réglages de Claude Code. Ses outils continuent de fonctionner.
+
+## Licence
+
+Les skills de ce dépôt sont sous la licence MIT du fichier `LICENSE`. Le programme Poststudio (le fichier wheel) est propriétaire, tous droits réservés, Postlight.
