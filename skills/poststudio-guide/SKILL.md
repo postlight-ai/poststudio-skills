@@ -16,8 +16,8 @@ This file is the only place that lists the connector tools and their arguments. 
 | `bim("inventory")` | Count elements by IFC class, storeys, spaces. |
 | `bim("inspect", ID)` | Show one element: class, name, storey, properties, quantities. |
 | `bim("diff")` | What changed in the engineer's working copy since the model was opened: moved, added and removed elements, the engineer's own edits on the live page included. The engineer edits between your calls and you hear of it only in a tool answer, so call it whenever they ask what changed, even when you made no change yourself. |
-| `render` | Draw a view of the open model. |
-| `ifc_exec` | Run Python in the sandbox on the open model. Use it for any measurement or check. Whenever the code checks elements, it sets `result = {"failing": [GlobalId, ...], "passing": [GlobalId, ...]}`: the engineer's live page colours the failing ones red and lists both under Highlights. Without that `result` the page shows nothing. |
+| `render` | Draw a picture of the open model. It does not light anything on the engineer's live page, whatever its own highlight argument says: to show elements on the page, use `ifc_exec` and `highlight`. |
+| `ifc_exec` | Run Python in the sandbox on the open model. Use it for any measurement or check. Whenever the code checks elements, it sets `result = {"failing": [GlobalId, ...], "passing": [GlobalId, ...]}`: the engineer's live page colours the failing ones red and lists both under Highlights. To light elements without judging them, set `result = {"highlight": [GlobalId, ...]}` instead, as in "Show elements on the page" below. Without a `result` the page shows nothing. |
 | `upload_link(name)` | Return a one-time upload address for a model, valid a few minutes. |
 | `save_check(name, rule, basis, code, correction="")` | Store a check while a model is open. `name` is lower-case letters, digits and `-`, for example `door-width`. `code` runs as in `ifc_exec`, prints one row per failing element and a count per rule, sets the same `result` as above, and never calls `commit()`. Saving again under the same name adds a version. Only the engineer who first saved a name can save over it. |
 | `selection()` | The elements the engineer selected on the live page: GlobalId, name, class and storey. Call it when the engineer says "this" or "the selected". |
@@ -40,6 +40,12 @@ In both editions, models and saved checks belong to the engineer's Poststudio sp
 1. Call `list_models`. If the model is not there, see "A model dropped into the chat".
 2. Call `open_model(name)`.
 3. Call `bim("inventory")` first. Then `bim("inspect", ID)` for the elements the question is about. Use `render` for a picture and `ifc_exec` for any number.
+
+## Show elements on the page
+
+When the engineer asks to see, highlight or find elements ("highlight the MEP", "show me the ducts on the second floor"), pick them with `ifc_exec` (not `render`, which only draws a picture) and end the code with `result = {"highlight": [GlobalId, ...]}`. The live page lights those elements blue under Highlighted and ghosts the rest. It judges nothing: no red, no Failing. Say how you chose them in one sentence, for example the IFC classes or the storey, and give the count the code printed.
+
+Use `failing` and `passing` only when a rule decides which elements are wrong, as in a check. Never put what the engineer asked to see under `failing`: the page paints it red. The engineer's next request replaces the lit set, so a follow-up such as "now only the second floor" is a new `highlight` list, not an edit of the last one. Set the key on every run, a first try included, and pass every GlobalId: the page takes the whole list.
 
 ## Say how each number was measured
 

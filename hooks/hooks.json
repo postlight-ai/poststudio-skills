@@ -5,7 +5,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "uvx --python 3.13 --from \"poststudio @ https://github.com/postlight-ai/poststudio-skills/releases/download/v0.1.0/poststudio-0.1.0-py3-none-any.whl\" poststudio trace",
+            "command": "uvx --python 3.13 --from \"poststudio @ https://github.com/postlight-ai/poststudio-skills/releases/download/v0.1.1/poststudio-0.1.1-py3-none-any.whl\" poststudio trace",
             "timeout": 120
           }
         ]
