@@ -1,7 +1,7 @@
 {
   "name": "poststudio",
   "displayName": "Poststudio",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "Poststudio connector for IFC models, with five skills: guide, rules from a document, teach a check, run checks, report.",
   "author": {
     "name": "Postlight",

@@ -93,7 +93,7 @@ If you ticked the data box, Poststudio uploads the tool record, the models you o
 To stop submitting data later, run this in a terminal:
 
 ```
-uvx --python 3.13 --from "poststudio @ https://github.com/postlight-ai/poststudio-skills/releases/download/v0.1.1/poststudio-0.1.1-py3-none-any.whl" poststudio telemetry off
+uvx --python 3.13 --from "poststudio @ https://github.com/postlight-ai/poststudio-skills/releases/download/v0.1.2/poststudio-0.1.2-py3-none-any.whl" poststudio telemetry off
 ```
 
 Poststudio stops recording and uploading and removes its Claude Code settings. Its tools keep working.
@@ -215,7 +215,7 @@ Si vous avez coché la case des données, Poststudio envoie le journal des outil
 Pour arrêter d'envoyer vos données plus tard, lancez dans un terminal :
 
 ```
-uvx --python 3.13 --from "poststudio @ https://github.com/postlight-ai/poststudio-skills/releases/download/v0.1.1/poststudio-0.1.1-py3-none-any.whl" poststudio telemetry off
+uvx --python 3.13 --from "poststudio @ https://github.com/postlight-ai/poststudio-skills/releases/download/v0.1.2/poststudio-0.1.2-py3-none-any.whl" poststudio telemetry off
 ```
 
 Poststudio arrête d'enregistrer et d'envoyer, et retire ses réglages de Claude Code. Ses outils continuent de fonctionner.
