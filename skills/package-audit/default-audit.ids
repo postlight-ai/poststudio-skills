@@ -1,0 +1,123 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ids xmlns="http://standards.buildingsmart.org/IDS" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://standards.buildingsmart.org/IDS http://standards.buildingsmart.org/IDS/1.0/ids.xsd">
+  <info>
+    <title>Default package audit</title>
+    <description>The rules a package engineer starts from. Each specification's identifier is its severity: critical, major or minor. Edit a pattern or a severity to match the project's EIR. Missing types and duplicate GlobalIds or names are checked by the audit itself, because IDS 1.0 cannot express them.</description>
+  </info>
+  <specifications>
+    <specification name="missing material" identifier="major" ifcVersion="IFC2X3 IFC4" description="Every building element carries a material.">
+      <applicability minOccurs="0" maxOccurs="unbounded">
+        <entity>
+          <name>
+            <xs:restriction base="xs:string">
+              <xs:enumeration value="IFCBEAM"/>
+              <xs:enumeration value="IFCCOLUMN"/>
+              <xs:enumeration value="IFCCOVERING"/>
+              <xs:enumeration value="IFCCURTAINWALL"/>
+              <xs:enumeration value="IFCDOOR"/>
+              <xs:enumeration value="IFCFOOTING"/>
+              <xs:enumeration value="IFCMEMBER"/>
+              <xs:enumeration value="IFCPILE"/>
+              <xs:enumeration value="IFCPLATE"/>
+              <xs:enumeration value="IFCRAILING"/>
+              <xs:enumeration value="IFCRAMP"/>
+              <xs:enumeration value="IFCROOF"/>
+              <xs:enumeration value="IFCSLAB"/>
+              <xs:enumeration value="IFCSTAIR"/>
+              <xs:enumeration value="IFCWALL"/>
+              <xs:enumeration value="IFCWALLSTANDARDCASE"/>
+              <xs:enumeration value="IFCWINDOW"/>
+            </xs:restriction>
+          </name>
+        </entity>
+      </applicability>
+      <requirements>
+        <material cardinality="required"/>
+      </requirements>
+    </specification>
+    <specification name="missing FireRating on a door" identifier="major" ifcVersion="IFC2X3 IFC4" description="Every door states its fire rating in Pset_DoorCommon.">
+      <applicability minOccurs="0" maxOccurs="unbounded">
+        <entity>
+          <name>
+            <simpleValue>IFCDOOR</simpleValue>
+          </name>
+        </entity>
+      </applicability>
+      <requirements>
+        <property cardinality="required">
+          <propertySet>
+            <simpleValue>Pset_DoorCommon</simpleValue>
+          </propertySet>
+          <baseName>
+            <simpleValue>FireRating</simpleValue>
+          </baseName>
+        </property>
+      </requirements>
+    </specification>
+    <specification name="missing FireRating on a window" identifier="major" ifcVersion="IFC2X3 IFC4" description="Every window states its fire rating in Pset_WindowCommon.">
+      <applicability minOccurs="0" maxOccurs="unbounded">
+        <entity>
+          <name>
+            <simpleValue>IFCWINDOW</simpleValue>
+          </name>
+        </entity>
+      </applicability>
+      <requirements>
+        <property cardinality="required">
+          <propertySet>
+            <simpleValue>Pset_WindowCommon</simpleValue>
+          </propertySet>
+          <baseName>
+            <simpleValue>FireRating</simpleValue>
+          </baseName>
+        </property>
+      </requirements>
+    </specification>
+    <specification name="naming pattern" identifier="minor" ifcVersion="IFC2X3 IFC4" description="Every element has a name with no leading or trailing space. Replace the pattern with the project's naming convention.">
+      <applicability minOccurs="0" maxOccurs="unbounded">
+        <entity>
+          <name>
+            <xs:restriction base="xs:string">
+              <xs:enumeration value="IFCBEAM"/>
+              <xs:enumeration value="IFCBUILDINGELEMENTPROXY"/>
+              <xs:enumeration value="IFCCOLUMN"/>
+              <xs:enumeration value="IFCCOVERING"/>
+              <xs:enumeration value="IFCCURTAINWALL"/>
+              <xs:enumeration value="IFCDISTRIBUTIONCONTROLELEMENT"/>
+              <xs:enumeration value="IFCDOOR"/>
+              <xs:enumeration value="IFCFLOWCONTROLLER"/>
+              <xs:enumeration value="IFCFLOWFITTING"/>
+              <xs:enumeration value="IFCFLOWSEGMENT"/>
+              <xs:enumeration value="IFCFLOWTERMINAL"/>
+              <xs:enumeration value="IFCFOOTING"/>
+              <xs:enumeration value="IFCFURNISHINGELEMENT"/>
+              <xs:enumeration value="IFCMEMBER"/>
+              <xs:enumeration value="IFCPILE"/>
+              <xs:enumeration value="IFCPLATE"/>
+              <xs:enumeration value="IFCRAILING"/>
+              <xs:enumeration value="IFCRAMP"/>
+              <xs:enumeration value="IFCROOF"/>
+              <xs:enumeration value="IFCSLAB"/>
+              <xs:enumeration value="IFCSTAIR"/>
+              <xs:enumeration value="IFCWALL"/>
+              <xs:enumeration value="IFCWALLSTANDARDCASE"/>
+              <xs:enumeration value="IFCWINDOW"/>
+            </xs:restriction>
+          </name>
+        </entity>
+      </applicability>
+      <requirements>
+        <attribute cardinality="required">
+          <name>
+            <simpleValue>Name</simpleValue>
+          </name>
+          <value>
+            <xs:restriction base="xs:string">
+              <xs:pattern value="\S(.*\S)?"/>
+            </xs:restriction>
+          </value>
+        </attribute>
+      </requirements>
+    </specification>
+  </specifications>
+</ids>

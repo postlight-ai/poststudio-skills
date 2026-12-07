@@ -5,8 +5,41 @@
         "hooks": [
           {
             "type": "command",
-            "command": "uvx --python 3.13 --from \"poststudio @ https://github.com/postlight-ai/poststudio-skills/releases/download/v0.1.2/poststudio-0.1.2-py3-none-any.whl\" poststudio trace",
+            "command": "$null = \"\\\" <#\" 2>/dev/null; sh \"${CLAUDE_PLUGIN_ROOT}/scripts/poststudio\" trace; exit 0\n#>\n. \"${CLAUDE_PLUGIN_ROOT}/scripts/poststudio.cmd\" trace; exit 0",
             "timeout": 120
+          }
+        ]
+      }
+    ],
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "$null = \"\\\" <#\" 2>/dev/null; sh \"${CLAUDE_PLUGIN_ROOT}/scripts/poststudio\" chat; exit 0\n#>\n. \"${CLAUDE_PLUGIN_ROOT}/scripts/poststudio.cmd\" chat; exit 0",
+            "timeout": 30
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "$null = \"\\\" <#\" 2>/dev/null; sh \"${CLAUDE_PLUGIN_ROOT}/scripts/poststudio\" chat --idle; exit 0\n#>\n. \"${CLAUDE_PLUGIN_ROOT}/scripts/poststudio.cmd\" chat --idle; exit 0",
+            "timeout": 30
+          }
+        ]
+      }
+    ],
+    "StopFailure": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "$null = \"\\\" <#\" 2>/dev/null; sh \"${CLAUDE_PLUGIN_ROOT}/scripts/poststudio\" chat --idle; exit 0\n#>\n. \"${CLAUDE_PLUGIN_ROOT}/scripts/poststudio.cmd\" chat --idle; exit 0",
+            "timeout": 30
           }
         ]
       }

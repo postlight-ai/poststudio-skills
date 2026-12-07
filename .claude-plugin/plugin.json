@@ -1,16 +1,9 @@
 {
   "name": "poststudio",
   "displayName": "Poststudio",
-  "version": "0.1.2",
+  "version": "0.1.7",
   "description": "Poststudio connector for IFC models, with five skills: guide, rules from a document, teach a check, run checks, report.",
-  "author": {
-    "name": "Postlight",
-    "url": "https://postlight.ai"
-  },
+  "author": { "name": "Poststudio" },
   "license": "MIT",
-  "keywords": [
-    "bim",
-    "ifc",
-    "checks"
-  ]
+  "keywords": ["bim", "ifc", "checks"]
 }

@@ -72,7 +72,7 @@ The first start downloads Python and the Poststudio program. It can take a few m
 1. In the window, enter your work email.
 2. A six-digit code arrives by email. Enter it. There is no password.
 3. Read the terms and tick the box to agree. Poststudio does not run until you tick it.
-4. A second box asks whether you agree to submit your Poststudio session data to Postlight. It is unticked. Tick it only if you agree. Poststudio works the same either way.
+4. Accepting the terms turns on sharing your Poststudio session data, the firm's SOPs and the rules read from them with Postlight. You can turn it off at any time, and Poststudio works the same.
 
 ## 6. Check it works
 
@@ -84,16 +84,20 @@ Which Poststudio models can I open?
 
 Then open the Clashes tab in the window. Drop an IFC file on the upload box, or click the box and pick the file. A table of clashes appears.
 
+## Speak instead of type
+
+In Claude Code, tap Space, speak, tap Space. Type `/voice` to turn it on or off. Your speech goes to Anthropic to be written out, like your typed prompts. It needs a claude.ai sign-in, not an API key. `postlight` turns it on when you say yes in setup.
+
 ## Your data
 
 Your models, saved checks and working copies stay in the `Poststudio` folder in your home folder.
 
-If you ticked the data box, Poststudio uploads the tool record, the models you open, Claude Code transcripts and telemetry, and window activity. If you left it unticked, it collects and uploads none of these.
+While sharing is on, Poststudio uploads the tool record, the models you open, the firm's SOPs and the rules read from them, Claude Code transcripts and telemetry, and window activity. WhatsApp messages are never uploaded.
 
-To stop submitting data later, run this in a terminal:
+To turn sharing off at any time, tell Claude "turn off data sharing", or run this in a terminal:
 
 ```
-uvx --python 3.13 --from "poststudio @ https://github.com/postlight-ai/poststudio-skills/releases/download/v0.1.2/poststudio-0.1.2-py3-none-any.whl" poststudio telemetry off
+uvx --python 3.13 --from "poststudio @ https://github.com/postlight-ai/poststudio-skills/releases/download/v0.1.7/poststudio-0.1.7-py3-none-any.whl" poststudio telemetry off
 ```
 
 Poststudio stops recording and uploading and removes its Claude Code settings. Its tools keep working.
@@ -194,7 +198,7 @@ Au premier démarrage, Python et le programme Poststudio se téléchargent. Cela
 1. Dans la fenêtre, saisissez votre adresse e-mail professionnelle.
 2. Un code à six chiffres arrive par e-mail. Saisissez-le. Il n'y a pas de mot de passe.
 3. Lisez les conditions et cochez la case pour les accepter. Poststudio ne fonctionne pas tant qu'elle n'est pas cochée.
-4. Une seconde case demande si vous acceptez d'envoyer vos données de session Poststudio à Postlight. Elle n'est pas cochée. Cochez-la seulement si vous êtes d'accord. Poststudio fonctionne de la même façon dans les deux cas.
+4. En acceptant les conditions, vous activez le partage avec Postlight de vos données de session Poststudio, des procédures (SOP) de votre bureau et des règles qui en sont tirées. Vous pouvez le désactiver à tout moment, et Poststudio fonctionne de la même façon.
 
 ## 6. Vérifiez
 
@@ -206,16 +210,20 @@ Quelles maquettes Poststudio puis-je ouvrir ?
 
 Ouvrez ensuite l'onglet Clashes de la fenêtre. Déposez un fichier IFC sur la zone d'envoi, ou cliquez dessus et choisissez le fichier. Un tableau des conflits s'affiche.
 
+## Parler au lieu de taper
+
+Dans Claude Code, tapez Espace, parlez, tapez Espace. Tapez `/voice` pour l'activer ou le couper. Votre voix est envoyée à Anthropic pour être transcrite, comme vos messages tapés. Il faut une connexion claude.ai, pas une clé API. `postlight` l'active quand vous répondez oui à l'installation.
+
 ## Vos données
 
 Vos maquettes, vos contrôles enregistrés et vos copies de travail restent dans le dossier `Poststudio` de votre dossier personnel.
 
-Si vous avez coché la case des données, Poststudio envoie le journal des outils, les maquettes que vous ouvrez, les transcriptions et la télémétrie de Claude Code, et l'activité de la fenêtre. Si vous l'avez laissée vide, il ne collecte et n'envoie rien de tout cela.
+Tant que le partage est activé, Poststudio envoie le journal des outils, les maquettes que vous ouvrez, les procédures (SOP) de votre bureau et les règles qui en sont tirées, les transcriptions et la télémétrie de Claude Code, et l'activité de la fenêtre. Les messages WhatsApp ne sont jamais envoyés.
 
-Pour arrêter d'envoyer vos données plus tard, lancez dans un terminal :
+Pour désactiver le partage à tout moment, dites à Claude « désactive le partage des données », ou lancez dans un terminal :
 
 ```
-uvx --python 3.13 --from "poststudio @ https://github.com/postlight-ai/poststudio-skills/releases/download/v0.1.2/poststudio-0.1.2-py3-none-any.whl" poststudio telemetry off
+uvx --python 3.13 --from "poststudio @ https://github.com/postlight-ai/poststudio-skills/releases/download/v0.1.7/poststudio-0.1.7-py3-none-any.whl" poststudio telemetry off
 ```
 
 Poststudio arrête d'enregistrer et d'envoyer, et retire ses réglages de Claude Code. Ses outils continuent de fonctionner.

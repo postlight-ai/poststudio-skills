@@ -1,0 +1,26 @@
+#!/bin/sh
+# Runs the Poststudio release this plugin pins, installing uv first on a machine
+# without it: workshop laptops have Claude Desktop and nothing else. Windows runs
+# poststudio.cmd beside it, which reads the release from the wheel= line below.
+set -eu
+wheel=https://github.com/postlight-ai/poststudio-skills/releases/download/v0.1.7/poststudio-0.1.7-py3-none-any.whl
+
+if [ -n "${POSTSTUDIO_PYTHON:-}" ]; then
+  exec "$POSTSTUDIO_PYTHON" -m bim_bench.bim_mcp.local "$@"
+fi
+
+# Only uv's own Python, so a missing or broken system Python never matters.
+export UV_PYTHON_PREFERENCE=only-managed
+PATH="$PATH:$HOME/.local/bin"
+if ! command -v uvx >/dev/null 2>&1; then
+  echo "poststudio  installing uv, once" >&2
+  # stdout is the MCP channel, so the installer talks on stderr; the user's
+  # shell profile stays as it was.
+  curl -LsSf https://astral.sh/uv/install.sh |
+    env UV_INSTALL_DIR="$HOME/.local/bin" UV_NO_MODIFY_PATH=1 sh >&2
+  command -v uvx >/dev/null 2>&1 || {
+    echo "poststudio  could not install uv from astral.sh; check the internet and start a new session" >&2
+    exit 1
+  }
+fi
+exec uvx --python 3.13 --from "poststudio @ $wheel" poststudio "$@"
