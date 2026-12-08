@@ -1,0 +1,7 @@
+[
+  {
+    "name": "window-chat",
+    "command": "$null = \"\\\" <#\" 2>/dev/null; sh \"${CLAUDE_PLUGIN_ROOT}/scripts/poststudio\" chat --follow; exit 0\n#>\n. \"${CLAUDE_PLUGIN_ROOT}/scripts/poststudio.cmd\" chat --follow; exit 0",
+    "description": "Messages from the Poststudio window's chat"
+  }
+]
