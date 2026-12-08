@@ -3,7 +3,7 @@
 # without it: workshop laptops have Claude Desktop and nothing else. Windows runs
 # poststudio.cmd beside it, which reads the release from the wheel= line below.
 set -eu
-wheel=https://github.com/postlight-ai/poststudio-skills/releases/download/v0.1.11/poststudio-0.1.11-py3-none-any.whl
+wheel=https://github.com/postlight-ai/poststudio-skills/releases/download/v0.1.12/poststudio-0.1.12-py3-none-any.whl
 
 if [ -n "${POSTSTUDIO_PYTHON:-}" ]; then
   exec "$POSTSTUDIO_PYTHON" -m bim_bench.bim_mcp.local "$@"

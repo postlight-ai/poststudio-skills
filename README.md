@@ -67,7 +67,7 @@ While sharing is on, Poststudio uploads the tool record, the models you open, th
 To turn sharing off at any time, tell Claude "turn off data sharing", or run this in a terminal:
 
 ```
-uvx --python 3.13 --from "poststudio @ https://github.com/postlight-ai/poststudio-skills/releases/download/v0.1.11/poststudio-0.1.11-py3-none-any.whl" poststudio telemetry off
+uvx --python 3.13 --from "poststudio @ https://github.com/postlight-ai/poststudio-skills/releases/download/v0.1.12/poststudio-0.1.12-py3-none-any.whl" poststudio telemetry off
 ```
 
 Poststudio stops recording and uploading and removes its Claude Code settings. Its tools keep working.
@@ -143,7 +143,7 @@ Tant que le partage est activé, Poststudio envoie le journal des outils, les ma
 Pour désactiver le partage à tout moment, dites à Claude « désactive le partage des données », ou lancez dans un terminal :
 
 ```
-uvx --python 3.13 --from "poststudio @ https://github.com/postlight-ai/poststudio-skills/releases/download/v0.1.11/poststudio-0.1.11-py3-none-any.whl" poststudio telemetry off
+uvx --python 3.13 --from "poststudio @ https://github.com/postlight-ai/poststudio-skills/releases/download/v0.1.12/poststudio-0.1.12-py3-none-any.whl" poststudio telemetry off
 ```
 
 Poststudio arrête d'enregistrer et d'envoyer, et retire ses réglages de Claude Code. Ses outils continuent de fonctionner.
