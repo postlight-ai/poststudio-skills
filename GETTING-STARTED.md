@@ -43,7 +43,7 @@ Until you have signed in, Claude cannot use Poststudio and tells you to sign in 
 
 ## 6. Make a 3D model from a drawing
 
-1. On the Documents page, click a DXF drawing. It opens flat in 2D, with a switch for each layer.
+1. On the Documents page, click a DWG or DXF drawing. It opens flat in 2D, with a switch for each layer. A large DWG can take about 20 seconds the first time.
 2. Press Make 3D. The chat shows "Asked Claude to make ... into a 3D model".
 3. Claude builds the whole drawing, not just part of it, unless you name a part. It asks you only what the drawing does not say, such as the storey height. Answer in the window.
 4. When the model is built, it opens on the Model page. If parts of the plan could not be built, Claude says so in a sentence that starts "This is not the whole plan. Left out:". Check that list before you rely on the model.

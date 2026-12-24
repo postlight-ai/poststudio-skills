@@ -30,6 +30,9 @@ This file is the only place that lists the connector tools and their arguments. 
 
 | `read_drawing(path)` | Local edition. Read a floor plan (`.dwg` or `.dxf`) by its full path on the engineer's computer: units, extents, layers with each one's own extents, wall-like layers, blocks, every text with its position, every dimension. |
 | `make_ifc(drawing, name, level, rulings)` | Local edition. Build the plan into an IFC from the level file you wrote, check it, store it with the engineer's models and open it in their window. |
+| `check_tags(path, roles)` | Local edition. Count the tags of a drawing that lie on other texts, walls, doors and windows, fittings or other lines, with every text accounted for. Changes nothing. |
+| `fix_tags(path, roles)` | Local edition. Move the tags clear on a copy, saved beside the drawing with a list of the moves and a script for the original DWG. |
+| `verify_tags(before, after, roles)` | Local edition. Compare a drawing with its fixed copy: texts lost, reworded or moved without being listed, lines changed, counts before and after. |
 
 Tool arguments can change. Read the tool's own description before the first call.
 
@@ -51,6 +54,17 @@ When the engineer gives you a DWG or DXF floor plan, or asks to make one 3D:
 3. Ask the engineer only what the drawing does not settle, one question at a time, each with your proposed answer, for example "Storey height 3.0 m from the section, OK?" or "Door or window at (4.2, 7.9)?". Record each answer as a ruling, not as a silent edit: `rulings = {"openings": [{"near": [x, y], "kind": "door"}], "stairs": [{"near": [x, y], "up": "reverse"}]}`, positions in metres from the region's corner.
 4. Call `make_ifc(drawing, name, level, rulings)`. Its answer lists what the drawing holds that the model left out ("This is not the whole plan. Left out: ..."): wall lines outside the region, layers and blocks with no role, room texts outside it. Widen the region or give the roles, build again, and tell the engineer what remains left out; never call such a model finished. A failed check names the check and the element: fix the level file (a missing layer, a wrong width, a region that cuts a wall) and build again. Nothing is stored until every check passes.
 5. Tell the engineer which values were assumed and which came from the drawing.
+
+## Tags that overlap on a drawing
+
+When the engineer asks to clean up, check or move the tags of a DWG or DXF, use these tools. Do not write your own script for it.
+
+1. Call `check_tags(path)`. Read `layers` in its answer first: it says what each layer was taken to hold. Where a layer's name misled it (a kerb taken for nothing, a note taken for a room tag), pass `roles`, for example `{"KERB-2": "other", "RM-TXT": "room"}`, and check again. Pass the same `roles` to the other two tools.
+2. Give the counts, and say that `groups` adds up to `texts`, so no text was skipped. If `unread` is not empty, say what could not be read.
+3. Call `fix_tags(path)` when the engineer wants it fixed. The original is never changed. Give `counts_before` beside `counts_after`, then where the files are.
+4. Say what is not solved. `still_touching` lists every tag that still lies on something, mostly in rooms too small for their tag. `newly_touching` lists tags put on a line to get them off another text. Never call the drawing clean while either has rows.
+5. Offer the fixed DXF first; AutoCAD opens it and saves it as DWG. The script (`.lsp`) makes the same moves in the original DWG and has not been tried in AutoCAD: say that, and tell them to run it on a copy.
+6. When they send back a version they corrected, call `verify_tags(before, after)` and report `problems`. A tag they moved by hand shows there as moved without being listed: that is their choice, not a fault. Ask whether it should become a rule.
 
 ## First start: install what Poststudio needs
 
