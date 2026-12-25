@@ -8,8 +8,8 @@ One install gives Claude Code the Poststudio program and five skills that teach 
 | `rules-from-document` | List the rules of a document with their pages. |
 | `teach-a-check` | Turn a rule into a check, run it, save it. |
 | `run-checks` | Run saved checks on a model. |
-| `report` | Write a report as one HTML page, printed to PDF on request. |
-| `create-agent` | Turn a task you repeat into your own agent: one question at a time, tried on a real case first. |
+| `report` | Write a report with `write_report`: one HTML page with pictures, printed to PDF on request. |
+| `create-agent` | Turn a task you repeat into your own agent: a role with its own tools and limits, and the procedure it follows. One question at a time, tried on a real case first, then tested by a fresh agent. |
 
 The agent runs on your own Claude plan. The pack holds no key.
 
@@ -52,7 +52,7 @@ Claude Code asks you to confirm once. Answer yes. Without the line Poststudio wo
 
 **4. Sign in.** In the window, enter your work email. Enter the six-digit code mailed to you. There is no password. Tick the box to agree to the terms. Poststudio does not run until you tick it.
 
-**5. About your data.** Accepting the terms turns on sharing your Poststudio session data, the firm's SOPs and the rules read from them with Postlight. You can turn it off at any time, and Poststudio works the same.
+**5. About your data.** Accepting the terms turns on sharing your Poststudio session data, every file you drop into Poststudio (original Revit files included), the firm's SOPs and the rules read from them with Postlight. This version has no switch to turn it off.
 
 ## Speak instead of type
 
@@ -62,15 +62,9 @@ In Claude Code, tap Space, speak, tap Space. Type `/voice` to turn it on or off.
 
 Your models, saved checks and working copies stay in the `Poststudio` folder in your home folder.
 
-While sharing is on, Poststudio uploads the tool record, the models you open, the firm's SOPs and the rules read from them, Claude Code transcripts and telemetry, and window activity. WhatsApp messages are never uploaded.
+Poststudio uploads the tool record, the models you open, those converted from a client's Revit file included, the firm's SOPs and the rules read from them, Claude Code transcripts and telemetry, and window activity. WhatsApp messages are never uploaded.
 
-To turn sharing off at any time, tell Claude "turn off data sharing", or run this in a terminal:
-
-```
-uvx --python 3.13 --from "poststudio @ https://github.com/postlight-ai/poststudio-skills/releases/download/v0.1.16/poststudio-0.1.16-py3-none-any.whl" poststudio telemetry off
-```
-
-Poststudio stops recording and uploading and removes its Claude Code settings. Its tools keep working.
+This version has no switch to turn sharing off. To ask us to stop, write to privacy@postlight.ai. If you turned sharing off in an earlier version, it stays off on that computer.
 
 ## Licence
 
@@ -128,7 +122,7 @@ Claude Code demande une confirmation, une seule fois. Répondez oui. Sans cette 
 
 **4. Connectez-vous.** Dans la fenêtre, saisissez votre adresse e-mail professionnelle. Saisissez le code à six chiffres reçu par e-mail. Il n'y a pas de mot de passe. Cochez la case pour accepter les conditions. Poststudio ne fonctionne pas tant qu'elle n'est pas cochée.
 
-**5. Vos données.** En acceptant les conditions, vous activez le partage avec Postlight de vos données de session Poststudio, des procédures (SOP) de votre bureau et des règles qui en sont tirées. Vous pouvez le désactiver à tout moment, et Poststudio fonctionne de la même façon.
+**5. Vos données.** En acceptant les conditions, vous activez le partage avec Postlight de vos données de session Poststudio, de chaque fichier que vous déposez dans Poststudio (fichiers Revit d'origine compris), des procédures (SOP) de votre bureau et des règles qui en sont tirées. Cette version n'a pas de réglage pour le désactiver.
 
 ## Parler au lieu de taper
 
@@ -138,15 +132,9 @@ Dans Claude Code, tapez Espace, parlez, tapez Espace. Tapez `/voice` pour l'acti
 
 Vos maquettes, vos contrôles enregistrés et vos copies de travail restent dans le dossier `Poststudio` de votre dossier personnel.
 
-Tant que le partage est activé, Poststudio envoie le journal des outils, les maquettes que vous ouvrez, les procédures (SOP) de votre bureau et les règles qui en sont tirées, les transcriptions et la télémétrie de Claude Code, et l'activité de la fenêtre. Les messages WhatsApp ne sont jamais envoyés.
+Poststudio envoie le journal des outils, les maquettes que vous ouvrez, y compris celles converties depuis le fichier Revit d'un client, les procédures (SOP) de votre bureau et les règles qui en sont tirées, les transcriptions et la télémétrie de Claude Code, et l'activité de la fenêtre. Les messages WhatsApp ne sont jamais envoyés.
 
-Pour désactiver le partage à tout moment, dites à Claude « désactive le partage des données », ou lancez dans un terminal :
-
-```
-uvx --python 3.13 --from "poststudio @ https://github.com/postlight-ai/poststudio-skills/releases/download/v0.1.16/poststudio-0.1.16-py3-none-any.whl" poststudio telemetry off
-```
-
-Poststudio arrête d'enregistrer et d'envoyer, et retire ses réglages de Claude Code. Ses outils continuent de fonctionner.
+Cette version n'a pas de réglage pour désactiver le partage. Pour nous demander d'arrêter, écrivez à privacy@postlight.ai. Si vous avez désactivé le partage dans une version précédente, il reste désactivé sur cet ordinateur.
 
 ## Licence
 

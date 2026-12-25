@@ -31,7 +31,7 @@ Claude asks these only once. To answer them again later, type `postlight setup` 
 
 ## 4. Open the window and sign in
 
-The Poststudio window opens in your browser. Enter your work email and press Continue. Enter the six-digit code you receive by email. Then tick the one box to agree to the Terms of Service and the Privacy Policy, and press Start Poststudio. Sharing your session data with Postlight is part of the terms. Tell Claude "turn off data sharing" to stop at any time.
+The Poststudio window opens in your browser. Enter your work email and press Continue. Enter the six-digit code you receive by email. Then tick the one box to agree to the Terms of Service and the Privacy Policy, and press Start Poststudio. Sharing your session data and every file you drop into Poststudio with Postlight is part of the terms. This version has no switch to turn it off. To ask us to stop, write to privacy@postlight.ai.
 
 Until you have signed in, Claude cannot use Poststudio and tells you to sign in first.
 
@@ -40,6 +40,14 @@ Until you have signed in, Claude cannot use Poststudio and tells you to sign in 
 1. The Documents page lists the files in your project folder.
 2. Click your IFC file. It opens on the Model page.
 3. "< Documents" at the top left takes you back.
+
+### From a Revit package
+
+1. Drop the .rvt file, or a zip of Revit models, on the Files page.
+2. Each model becomes an IFC in a "<package> models" folder beside it. A row shows each one's progress, and you can click a ready one while the others are read. Stop halts the reading.
+3. The first Revit file needs the internet once, to fetch the converter.
+4. Some elements may show only as a box. Check sizes and quantities against the original before you rely on them.
+5. The conversion runs on your computer. Every file you drop into Poststudio, the original Revit file included, is sent to Postlight, and so is every model you open. Poststudio does not write RVT.
 
 ## 6. Make a 3D model from a drawing
 

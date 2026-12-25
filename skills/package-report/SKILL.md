@@ -1,11 +1,11 @@
 ---
 name: package-report
-description: Use when the package engineer asks for the weekly report, the IPPI or IFS scores, or a PDF to send up the line for a package. Drafts report.pdf, report.csv and report.json in the package folder; the engineer reads and signs it.
+description: Use when the package engineer asks for the weekly report, the IPPI or IFS scores, or a PDF to send up the line for a package. Drafts report.html (and report.pdf), report.csv and report.json in the package folder; the engineer reads and signs it.
 ---
 
 # Package report (weekly)
 
-The engineer works one package in `<project folder>/package/<package-slug>/`. **Claude drafts, the engineer reads and signs. Claude never sends the report**: no email, no message, no upload. Say where the PDF is and stop.
+The engineer works one package in `<project folder>/package/<package-slug>/`. **Claude drafts, the engineer reads and signs. Claude never sends the report**: no email, no message, no upload. Say where the report is and stop.
 
 ## What you do
 
@@ -16,8 +16,8 @@ The engineer works one package in `<project folder>/package/<package-slug>/`. **
 ## Rules
 
 - Green is 85 or more, yellow 70 to 85, red below 70. Weights: IPPI purchasing 20, budget 20, execution 30, schedule 15, cash 15; IFS entries 25, exits 40, inventory 15, valuation 20.
-- **Never invent a score.** With no `scores.csv` the tool writes four invented weeks and the sidecar says `stand_in: true`; the PDF says so in bold. Tell the engineer the scores are placeholders and ask for the real ones before they sign.
-- Each red or yellow sub-score of the week has one proposed corrective action. They are proposals: the engineer edits the `action` cell in `report.csv`. After an edit the table tool recomputes totals and statuses; regenerate the PDF by running the command again, which overwrites the CSV, so ask first if the engineer has edited it.
-- The PDF is French by default. Do not cut a sentence to fit; the tool wraps it.
-- Any other page or report the engineer asks for about the package is written with the `report` skill, not by hand here.
+- **Never invent a score.** With no `scores.csv` the tool writes four invented weeks and the sidecar says `stand_in: true`; the report says so under its title. Tell the engineer the scores are placeholders and ask for the real ones before they sign.
+- Each red or yellow sub-score of the week has one proposed corrective action. They are proposals: the engineer edits the `action` cell in `report.csv`. After an edit the table tool recomputes totals and statuses; regenerate the report by running the command again, which overwrites the CSV, the page and the PDF, so ask first if the engineer has edited it.
+- The report is French. The command writes `report.html` in the broadsheet-audit design and prints `report.pdf` with the installed Chrome, Edge or Chromium; with none it says so, and the engineer prints the page with "Save as PDF".
+- Any other page or report the engineer asks for about the package goes through `write_report` (the `report` skill), never hand-written HTML.
 - Suggest the next step in chat from `workflow.json`, the way the package-inputs skill says. Do not run it unasked.

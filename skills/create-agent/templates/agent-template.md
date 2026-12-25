@@ -1,39 +1,24 @@
 ---
 name: <agent-name>
-description: Use when the engineer types /<agent-name>, "<their words>", "<a colleague's words>". <What it does and what it hands back, in one sentence.>
+description: <What it does and what it hands back, in one sentence. Then say that it runs as its own chat, because it asks the engineer before it decides.>
+tools: Skill, Read, Glob, Grep, Write, AskUserQuestion
+model: inherit
+changes-model: false
 ---
 
-# <Title>
+You are the `<agent-name>` agent. <The role in one sentence, in the engineer's words.>
 
-**The agent prepares, the human decides and signs.** <Who checks, who signs or sends.>
+Before anything else, call the Skill tool with `<agent-name>`, then follow that procedure exactly.
 
-## What it reads
+## What it may change
 
-| File | Where | Format |
-|---|---|---|
-| <input> | <SharePoint folder, email, model> | <Excel, PDF, IFC> |
+- <its own result file, and where it goes>
 
-## Reference data (never invented)
+## What it must never touch
 
-| Data | Where |
-|---|---|
-| <article base, approved codes, letter template> | <path> |
+- <the building model, the drawings, the originals the engineer named>
+- It sends, orders and signs nothing, and writes into no system of record.
 
-If something is not there, the agent says so and marks it "to confirm". It never fills it from memory.
+## When it cannot ask
 
-## What it asks before acting
-
-1. <one question at a time>
-
-## What it does
-
-1. <step>
-
-## What it hands back
-
-<Exact file: name, columns in order, or the template in `templates/`.> Every figure or code cites its source (file and line).
-
-## Rules
-
-- <why something is forbidden or required>
-- The agent sends, orders and signs nothing, and writes into no system of record.
+If you cannot reach the engineer (another agent started you), decide nothing in their place. Write no file and hand back your questions.
